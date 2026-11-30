@@ -1,0 +1,203 @@
+/* =====================================================
+   PlaniFy - avaliacoes.css
+   Olhinho da senha, avaliação do site e área do admin
+   ===================================================== */
+
+/* ---------- OLHINHO DA SENHA ---------- */
+.campo-senha {
+    position: relative;
+    width: 100%;
+}
+
+.campo-senha input {
+    width: 100%;
+    padding-right: 44px;
+}
+
+.modal-conteudo .campo-senha .btn-olho {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    color: #1b3323;
+    font-size: 16px;
+    line-height: 1;
+    border-radius: 4px;
+}
+
+.modal-conteudo .campo-senha .btn-olho:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- MODAL DE AVALIAÇÃO ---------- */
+.modal-aval-conteudo {
+    width: 380px;
+    max-width: 92vw;
+    margin: 6% auto;
+}
+
+.aval-estrelas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+}
+
+.modal-conteudo .aval-estrela {
+    width: 42px;
+    height: 46px;
+    padding: 0;
+    background: transparent;
+    color: #4b6b57;
+    font-size: 34px;
+    line-height: 1;
+    border-radius: 6px;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.modal-conteudo .aval-estrela.cheia {
+    color: #f5c518;
+}
+
+.modal-conteudo .aval-estrela:hover {
+    transform: scale(1.15);
+}
+
+.modal-conteudo .aval-zero {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin-right: 6px;
+    background: transparent;
+    color: #a3c1ad;
+    border: 1px solid #2a4d34;
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+.modal-conteudo .aval-zero.ativa {
+    background: #ffffff;
+    color: #1b3323;
+}
+
+.aval-nota-texto {
+    text-align: center;
+    color: #a3c1ad;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.modal-conteudo #aval-comentario {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    resize: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.modal-conteudo #btn-enviar-avaliacao:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.aval-status {
+    text-align: center;
+    font-size: 13px;
+    min-height: 18px;
+    color: #2ecc71;
+}
+
+.aval-status.erro {
+    color: #ff6b6b;
+}
+
+/* ---------- ÁREA "AVALIAÇÕES" NO PAINEL ADMIN ---------- */
+.aval-admin-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.aval-admin-topo h3 {
+    margin: 0;
+}
+
+.aval-admin-resumo {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.aval-admin-distribuicao {
+    text-align: center;
+    font-size: 12px;
+    color: #a3c1ad;
+    margin-bottom: 14px;
+}
+
+.aval-admin-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.aval-admin-item {
+    background: #1b3323;
+    border: 1px solid #2a4d34;
+    border-left: 4px solid #f5c518;
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.aval-admin-item strong {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.aval-admin-estrelas {
+    color: #f5c518;
+    letter-spacing: 2px;
+    font-size: 15px;
+}
+
+.aval-admin-data {
+    color: #a3c1ad;
+    font-size: 11px;
+    margin-left: 6px;
+}
+
+.aval-admin-texto {
+    color: #cfe3d7;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 4px;
+    word-break: break-word;
+}
+
+.aval-admin-item button {
+    padding: 4px 8px;
+    background: #e74c3c;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    flex-shrink: 0;
+}
