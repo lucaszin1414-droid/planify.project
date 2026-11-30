@@ -1,11 +1,11 @@
 // PlaniFy - service worker
 // Estratégia: rede primeiro, cache como reserva. Assim, quando você publica uma
 // versão nova no GitHub, o app instalado pega a nova versão sem ficar "preso" no cache.
-const VERSAO = 'planify-v3';
+const VERSAO = 'planify-v4';
 const ARQUIVOS = [
-    './', 'index.html', 'style.css', 'extras.css', 'atividades.css',
-    'script.js', 'extras.js', 'atividades.js', 'nota-pdf.js', 'landing.js',
-    'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'capivara.jpeg'
+    './', 'index.html', 'style.css', 'extras.css', 'atividades.css', 'avaliacoes.css',
+    'script.js', 'extras.js', 'atividades.js', 'nota-pdf.js', 'landing.js', 'avaliacoes.js',
+    'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'capivara.jpeg', 'integrantes.jpeg'
 ];
 
 self.addEventListener('install', (evento) => {
