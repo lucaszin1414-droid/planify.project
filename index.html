@@ -61,6 +61,12 @@
         .cfg-ajuda { font-size: 12px; color: #a3c1ad; line-height: 1.5; margin-bottom: 10px; }
         .modal-conteudo .btn-perigo { background: #e74c3c; color: #ffffff; }
         #area-toasts { position: fixed; top: 16px; right: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
+        /* Foto da equipe (Quem Somos) */
+        .equipe-foto { max-width: 900px; margin: 0 auto; }
+        .equipe-foto img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+        .equipe-funcoes { margin-top: 22px; text-align: center; }
+        .equipe-funcoes h3 { font-family: 'Poppins', Arial, sans-serif; font-weight: 600; font-size: 1.3rem; color: #ffffff; margin-bottom: 12px; }
+        .equipe-funcoes .texto-placeholder { margin-bottom: 0; }
         .toast-planify { background: #122418; color: #ffffff; border: 1px solid #2ecc71; border-left: 5px solid #2ecc71; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.4; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); cursor: pointer; }
     </style>
 </head>
@@ -141,23 +147,14 @@
 
                 <p class="texto-placeholder reveal">[Espaço reservado: escreva aqui a apresentação da equipe e do projeto.]</p>
 
-                <div class="equipe-grade">
-                    <article class="card-membro reveal">
-                        <div class="avatar-membro">?</div>
-                        <h3>[Nome do integrante]</h3>
-                        <p>[Função no projeto]</p>
-                    </article>
-                    <article class="card-membro reveal" style="--atraso: 0.1s">
-                        <div class="avatar-membro">?</div>
-                        <h3>[Nome do integrante]</h3>
-                        <p>[Função no projeto]</p>
-                    </article>
-                    <article class="card-membro reveal" style="--atraso: 0.2s">
-                        <div class="avatar-membro">?</div>
-                        <h3>[Nome do integrante]</h3>
-                        <p>[Função no projeto]</p>
-                    </article>
-                </div>
+                <figure class="equipe-foto reveal">
+                    <img src="integrantes.jpeg" alt="Equipe do PlaniFy reunida" width="1600" height="900" loading="lazy">
+                    <figcaption class="equipe-funcoes">
+                        <h3>Funções</h3>
+                        <!-- Preencha aqui o nome e a função de cada integrante, da esquerda para a direita, na ordem da foto -->
+                        <p class="texto-placeholder">[Espaço reservado: escreva aqui o nome e a função de cada integrante, da esquerda para a direita, na ordem da foto.]</p>
+                    </figcaption>
+                </figure>
             </div>
         </section>
 
