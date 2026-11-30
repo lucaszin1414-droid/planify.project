@@ -10,9 +10,9 @@
     // ---------- CONFIGURAÇÃO DO E-MAIL (EmailJS) ----------
     // Cole aqui os 3 códigos do painel do EmailJS. Enquanto estiverem vazios,
     // a avaliação é salva normalmente no Firestore, só não é enviada por e-mail.
-    const EMAILJS_PUBLIC_KEY = '';
-    const EMAILJS_SERVICE_ID = '';
-    const EMAILJS_TEMPLATE_ID = '';
+    const EMAILJS_PUBLIC_KEY = 'Nox6GSSCPyWbo935b';
+    const EMAILJS_SERVICE_ID = 'service_jkkt40h';
+    const EMAILJS_TEMPLATE_ID = 'template_xf2sjue';
 
     const TEXTOS_NOTA = ['0 — Não gostei', '1 — Ruim', '2 — Fraco', '3 — Regular', '4 — Bom', '5 — Excelente'];
 
