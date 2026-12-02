@@ -61,6 +61,24 @@
         .cfg-ajuda { font-size: 12px; color: #a3c1ad; line-height: 1.5; margin-bottom: 10px; }
         .modal-conteudo .btn-perigo { background: #e74c3c; color: #ffffff; }
         #area-toasts { position: fixed; top: 16px; right: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
+        /* Trocar de conta (acesso rápido) */
+        #modal-contas { z-index: 9; }
+        .modal-contas-conteudo { width: 380px; max-width: 92vw; margin: 8% auto; }
+        .contas-lista { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; max-height: 50vh; overflow-y: auto; }
+        .conta-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid #2a4d34; border-radius: 8px; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+        .conta-item:hover, .conta-item:focus-visible { background: rgba(255, 255, 255, 0.12); border-color: #8fc7a8; outline: none; }
+        .conta-item.atual { cursor: default; border-color: #2ecc71; }
+        .conta-item.atual:hover { background: rgba(255, 255, 255, 0.06); border-color: #2ecc71; }
+        .conta-avatar { width: 38px; height: 38px; border-radius: 50%; background: #ffffff; color: #1b3323; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .conta-dados { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .conta-dados strong { color: #ffffff; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .conta-dados small { color: #a3c1ad; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .conta-badge { font-size: 11px; color: #2ecc71; font-weight: bold; flex-shrink: 0; }
+        .modal-conteudo .conta-remover { width: 28px; height: 28px; padding: 0; background: transparent; color: #a3c1ad; border-radius: 50%; font-size: 14px; flex-shrink: 0; }
+        .modal-conteudo .conta-remover:hover { background: rgba(231, 76, 60, 0.25); color: #ff6b6b; }
+        .contas-salvas-login { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #2a4d34; }
+        .contas-salvas-login .cfg-ajuda { text-align: center; margin-bottom: 8px; }
+        .contas-salvas-login .contas-lista { margin-bottom: 0; }
         /* Foto da equipe (Quem Somos) */
         .equipe-foto { max-width: 900px; margin: 0 auto; }
         .equipe-foto img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
@@ -778,7 +796,7 @@
 
     <!-- Inicialização do Firebase (Firestore + Authentication) -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { initializeApp, getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app-check.js";
         import {
             getFirestore, collection, doc, setDoc, getDoc, getDocs, deleteDoc, onSnapshot
@@ -799,7 +817,15 @@
             measurementId: "G-77PR0VLNEW"
         };
 
-        const app = initializeApp(firebaseConfig);
+        // Cada conta guardada neste aparelho usa o seu próprio "slot" (instância do Firebase).
+        // O slot "principal" é a instância padrão: quem já estava logado continua logado.
+        const SLOT = (() => {
+            try {
+                const s = localStorage.getItem('planify_conta_ativa') || 'principal';
+                return /^[a-z0-9-]{1,32}$/.test(s) ? s : 'principal';
+            } catch (e) { return 'principal'; }
+        })();
+        const app = SLOT === 'principal' ? initializeApp(firebaseConfig) : initializeApp(firebaseConfig, SLOT);
 
         // App Check: só ativa quando você colar a chave reCAPTCHA v3 (veja as instruções).
         // Deixe vazio enquanto não tiver criado a chave: o site funciona normalmente.
@@ -814,7 +840,16 @@
         const db = getFirestore(app);
         const auth = getAuth(app);
 
+        // Usada pelo contas.js para encerrar uma conta guardada sem recarregar a página
+        function abrirAuthDeSlot(slot) {
+            const nome = slot === 'principal' ? undefined : slot;
+            let instancia;
+            try { instancia = getApp(nome); } catch (e) { instancia = initializeApp(firebaseConfig, nome); }
+            return getAuth(instancia);
+        }
+
         window.firebaseDB = {
+            slot: SLOT, abrirAuthDeSlot,
             db, auth, collection, doc, setDoc, getDoc, getDocs, deleteDoc, onSnapshot,
             createUserWithEmailAndPassword, signInWithEmailAndPassword,
             signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail,
@@ -832,5 +867,6 @@
     <script src="atividades.js"></script>
     <script src="landing.js"></script>
     <script src="avaliacoes.js"></script>
+    <script src="contas.js"></script>
 </body>
 </html>
