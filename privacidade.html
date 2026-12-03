@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade - PlaniFy</title>
+    <meta name="description" content="Saiba quais dados o PlaniFy guarda, para que usamos, quem pode ver e como você pode apagar tudo.">
+    <meta name="theme-color" content="#1b382b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: #0c1e15; color: #cfe3d7; font-family: Arial, sans-serif; line-height: 1.7; }
+        .topo { background: #1b382b; padding: 16px 6%; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .marca { font-family: 'Poppins', Arial, sans-serif; font-weight: 800; font-size: 1.4rem; color: #ffffff; text-decoration: none; }
+        .voltar { color: #ffffff; text-decoration: none; border: 1px solid #ffffff; border-radius: 4px; padding: 7px 14px; font-weight: bold; font-size: 14px; }
+        .voltar:hover { background: #ffffff; color: #1b382b; }
+        main { max-width: 780px; margin: 0 auto; padding: 50px 6% 80px; }
+        h1 { font-family: 'Poppins', Arial, sans-serif; font-weight: 800; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; color: #ffffff; margin-bottom: 8px; }
+        .atualizado { color: #8fc7a8; font-size: 14px; margin-bottom: 30px; }
+        h2 { font-family: 'Poppins', Arial, sans-serif; font-weight: 600; font-size: 1.25rem; color: #ffffff; margin: 36px 0 10px; }
+        p { margin-bottom: 12px; }
+        ul { margin: 0 0 12px 22px; }
+        li { margin-bottom: 6px; }
+        strong { color: #ffffff; }
+        a { color: #8fc7a8; }
+        .destaque { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-left: 4px solid #8fc7a8; border-radius: 8px; padding: 14px 16px; margin: 16px 0; }
+        .rodape { text-align: center; color: #6f8f7b; font-size: 13px; padding: 24px 6%; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    </style>
+</head>
+<body>
+
+    <header class="topo">
+        <a class="marca" href="index.html">PlaniFy</a>
+        <a class="voltar" href="index.html">&larr; Voltar ao site</a>
+    </header>
+
+    <main>
+        <h1>Política de Privacidade</h1>
+        <p class="atualizado">Última atualização: 3 de dezembro de 2026</p>
+
+        <p>O PlaniFy é uma plataforma para organizar a rotina e as finanças pessoais em um só lugar. Esta página explica, de forma simples, quais dados o site guarda, para que servem, quem pode vê-los e como você pode apagá-los.</p>
+
+        <h2>1. Quais dados guardamos</h2>
+        <ul>
+            <li><strong>Dados da conta:</strong> nome de usuário, e-mail e senha. A senha fica apenas no serviço de login (Firebase Authentication), protegida por criptografia. Ela nunca aparece na sua agenda nem no seu perfil.</li>
+            <li><strong>Seus registros no PlaniFy:</strong> atividades da agenda semanal, valores de entradas e saídas, lembretes de pagamento, metas, limite de orçamento e avisos dos seus lembretes.</li>
+            <li><strong>Dados de uso do perfil:</strong> data do último acesso e a quantidade de registros que você tem (só o número, não o conteúdo).</li>
+            <li><strong>Foto de perfil (opcional):</strong> uma capivara escolhida por você ou uma foto que você enviar, reduzida para um tamanho pequeno.</li>
+            <li><strong>Avaliações do site (opcional):</strong> a nota de 0 a 5, o comentário, o seu nome de usuário e a data.</li>
+        </ul>
+
+        <h2>2. Para que usamos</h2>
+        <ul>
+            <li>Fazer o site funcionar: entrar na conta, salvar e mostrar a sua agenda, o seu financeiro, os lembretes e as notificações.</li>
+            <li>Mostrar sua foto e seu nome no site.</li>
+            <li>Melhorar o PlaniFy com base nas avaliações recebidas.</li>
+            <li>Enviar avisos gerais da equipe pelo sininho de notificações.</li>
+        </ul>
+        <p>O PlaniFy não usa seus dados para propaganda.</p>
+
+        <h2>3. Quem pode ver seus dados</h2>
+        <div class="destaque">
+            <p><strong>Você</strong> vê tudo o que é seu. A <strong>administração do PlaniFy</strong> vê apenas o seu perfil (nome de usuário, e-mail, foto, último acesso e quantidade de registros) e as avaliações enviadas.</p>
+            <p style="margin-bottom: 0;">A administração <strong>não consegue ler</strong> a sua agenda, os seus valores financeiros, os seus lembretes nem as suas metas. Isso é garantido pelas regras de acesso do banco de dados.</p>
+        </div>
+
+        <h2>4. Serviços de terceiros</h2>
+        <p>Para funcionar, o PlaniFy usa serviços de outras empresas, que podem processar alguns dados:</p>
+        <ul>
+            <li><strong>Google Firebase</strong> (login e banco de dados): guarda os dados da sua conta e os seus registros.</li>
+            <li><strong>EmailJS:</strong> quando você envia uma avaliação, a nota, o comentário, o seu nome de usuário e o seu e-mail são enviados por esse serviço para a caixa de e-mail do projeto.</li>
+            <li><strong>Google Fonts:</strong> carrega as fontes das letras do site.</li>
+            <li><strong>Hospedagem do site e bibliotecas públicas</strong> (como o gerador de planilhas do Excel): entregam os arquivos do site ao seu navegador.</li>
+        </ul>
+
+        <h2>5. O que fica no seu aparelho</h2>
+        <p>O navegador guarda localmente algumas informações para o site funcionar melhor: o tema escolhido, quais notificações você já leu ou ocultou, a lista de contas usadas neste aparelho (nome e e-mail, para o acesso rápido de "Trocar de conta"), uma cópia da sua foto de perfil e uma cópia de arquivos do site para abrir mais rápido. A sua senha nunca é guardada nesses dados.</p>
+        <p>Em computador ou celular compartilhado, use <strong>Desconectar</strong> ao terminar, ou remova a conta do acesso rápido, para que outras pessoas não abram a sua conta.</p>
+
+        <h2>6. Por quanto tempo guardamos e como apagar</h2>
+        <p>Guardamos os dados enquanto a sua conta existir. Você pode, a qualquer momento, em <strong>Configurações &rarr; Conta</strong>:</p>
+        <ul>
+            <li>trocar o seu nome de usuário e a sua senha;</li>
+            <li>remover a sua foto de perfil;</li>
+            <li><strong>excluir a sua conta</strong>, o que apaga o login, o perfil, a agenda, o financeiro e os lembretes. Isso não pode ser desfeito.</li>
+        </ul>
+        <p>A avaliação do site e o e-mail dela, se você enviou, não são apagados pela exclusão da conta. Para removê-las, escreva para o e-mail de contato abaixo.</p>
+
+        <h2>7. Seus direitos</h2>
+        <p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para confirmar se guardamos dados seus, acessá-los, corrigi-los, pedir a exclusão ou revogar o seu consentimento. Para qualquer pedido, fale com a equipe pelo e-mail de contato.</p>
+
+        <h2>8. Menores de idade</h2>
+        <p>O PlaniFy é pensado também para jovens e adolescentes. Se você é menor de idade, use o site com o conhecimento dos seus responsáveis.</p>
+
+        <h2>9. Segurança</h2>
+        <p>As conexões com o site usam HTTPS, a senha é protegida pelo serviço de login e cada usuário só consegue acessar os próprios registros. Mesmo assim, nenhum sistema é totalmente livre de riscos. Use uma senha única e não a compartilhe.</p>
+
+        <h2>10. Mudanças nesta política</h2>
+        <p>Quando o site ganhar recursos novos que mudem o uso de dados, esta página será atualizada e a data no topo será alterada.</p>
+
+        <h2>11. Contato</h2>
+        <p>Dúvidas, pedidos ou reclamações sobre privacidade: <a href="mailto:projetoplanify@gmail.com">projetoplanify@gmail.com</a></p>
+    </main>
+
+    <footer class="rodape">&copy; 2026 PlaniFy. Todos os direitos reservados.</footer>
+
+</body>
+</html>
