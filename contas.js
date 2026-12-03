@@ -154,6 +154,14 @@
             </span>
             ${atual ? '<span class="conta-badge">Conta atual</span>' : ''}`;
 
+        // foto de perfil (guardada neste aparelho pelo perfil.js)
+        const avatar = item.querySelector('.conta-avatar');
+        if (avatar && window.PlanifyPerfil) {
+            let foto = '';
+            try { foto = localStorage.getItem('planify_foto_' + conta.uid) || ''; } catch (e) {}
+            window.PlanifyPerfil.preencherAvatar(avatar, foto, conta.nome);
+        }
+
         if (!atual) {
             item.setAttribute('role', 'button');
             item.tabIndex = 0;
