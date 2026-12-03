@@ -80,6 +80,7 @@
     }
 
     let fotoAtual = '';
+    let erroCarregarFoto = ''; // código do último erro ao ler a foto na nuvem (vazio = tudo certo)
 
     // ---------- botão com a foto no topo da área logada ----------
     let avatarTopo = null;
@@ -237,12 +238,51 @@
             });
         }
         if (botaoRemover) botaoRemover.style.display = fotoAtual ? '' : 'none';
+
+        // aviso visível quando a leitura da foto na nuvem falhou
+        if (statusEl) {
+            if (erroCarregarFoto && !statusEl.textContent) {
+                mostrarStatus('Não consegui carregar sua foto agora (' + erroCarregarFoto + ').', true);
+            } else if (!erroCarregarFoto && statusEl.textContent.indexOf('Não consegui carregar') === 0) {
+                mostrarStatus('');
+            }
+        }
+    }
+
+    // Lê a foto da conta no Firestore. Tenta de novo se a conexão ainda não estiver pronta.
+    async function carregarFotoRemota(tentativas) {
+        const { auth, db, doc, getDoc } = window.firebaseDB;
+        const user = auth.currentUser;
+        if (!user) return;
+        for (let i = 0; i < tentativas; i++) {
+            try {
+                const snap = await getDoc(doc(db, 'usuarios', user.uid));
+                if (!auth.currentUser || auth.currentUser.uid !== user.uid) return; // trocou de conta enquanto carregava
+                const remota = snap.exists() ? (snap.data().foto || '') : '';
+                erroCarregarFoto = '';
+                if (remota !== fotoAtual) {
+                    fotoAtual = remota;
+                    gravarLocal(user.uid, remota);
+                }
+                atualizarTela();
+                return;
+            } catch (erro) {
+                console.error('Erro ao carregar a foto de perfil (tentativa ' + (i + 1) + '):', erro);
+                erroCarregarFoto = (erro && erro.code) || 'erro';
+                if (i < tentativas - 1) await new Promise(ok => setTimeout(ok, 1500 * (i + 1)));
+            }
+        }
+        atualizarTela();
     }
 
     // Atualiza a inicial se a pessoa trocou o nome nas configurações
     const modalConfig = document.getElementById('modal-config');
     if (modalConfig) {
-        new MutationObserver(() => atualizarTela()).observe(modalConfig, { attributes: true, attributeFilter: ['style'] });
+        new MutationObserver(() => {
+            atualizarTela();
+            // ao abrir as configurações, confere a foto na nuvem de novo
+            if (modalConfig.style.display === 'block' && window.firebaseDB) carregarFotoRemota(1);
+        }).observe(modalConfig, { attributes: true, attributeFilter: ['style'] });
     }
 
     // Exposto para o contas.js mostrar a foto na janela de trocar de conta
@@ -250,27 +290,18 @@
 
     // ---------- acompanha o login para carregar a foto da conta ----------
     function iniciar() {
-        const { auth, onAuthStateChanged, db, doc, getDoc } = window.firebaseDB;
+        const { auth, onAuthStateChanged } = window.firebaseDB;
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 fotoAtual = '';
+                erroCarregarFoto = '';
                 atualizarTela();
                 return;
             }
             fotoAtual = lerLocal(user.uid); // mostra na hora a foto guardada neste aparelho
+            erroCarregarFoto = '';
             atualizarTela();
-            try {
-                const snap = await getDoc(doc(db, 'usuarios', user.uid));
-                const remota = snap.exists() ? (snap.data().foto || '') : '';
-                if (auth.currentUser && auth.currentUser.uid !== user.uid) return; // trocou de conta enquanto carregava
-                if (remota !== fotoAtual) {
-                    fotoAtual = remota;
-                    gravarLocal(user.uid, remota);
-                    atualizarTela();
-                }
-            } catch (erro) {
-                console.error('Erro ao carregar a foto de perfil:', erro);
-            }
+            await carregarFotoRemota(3);
         });
     }
 
