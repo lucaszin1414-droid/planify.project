@@ -1,9 +1,9 @@
 // PlaniFy - service worker
 // Estratégia: rede primeiro, cache como reserva. Assim, quando você publica uma
 // versão nova no GitHub, o app instalado pega a nova versão sem ficar "preso" no cache.
-const VERSAO = 'planify-v6';
+const VERSAO = 'planify-v8';
 const ARQUIVOS = [
-    './', 'index.html', 'style.css', 'extras.css', 'atividades.css', 'avaliacoes.css',
+    './', 'index.html', 'privacidade.html', 'style.css', 'extras.css', 'atividades.css', 'avaliacoes.css',
     'script.js', 'extras.js', 'atividades.js', 'nota-pdf.js', 'landing.js', 'avaliacoes.js', 'contas.js', 'perfil.js',
     'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'capivara.jpeg', 'integrantes.jpeg',
     'avatar-capivara-1.png', 'avatar-capivara-2.png', 'avatar-capivara-3.png',
