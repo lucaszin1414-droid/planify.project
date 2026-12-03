@@ -698,6 +698,8 @@ window.addEventListener('click', () => {
     }
 });
 
+// Obs.: o clique em "Trocar de conta" é assumido pelo contas.js (janela de acesso rápido).
+// Este trecho só é usado se o contas.js não carregar.
 if (btnTrocarConta) {
     btnTrocarConta.addEventListener('click', async () => {
         dropdownMenu.classList.remove('mostrar');
@@ -793,10 +795,20 @@ async function atualizarMetricasAdmin() {
                 listaUsuarios.forEach(u => {
                     const tr = document.createElement('tr');
                     tr.innerHTML = `
-                        <td>${escapeXML(u.usuario || '-')}</td>
+                        <td><span class="admin-avatar" style="display: inline-block; width: 26px; height: 26px; vertical-align: middle; margin-right: 8px; font-size: 12px;"><span class="avatar-perfil"></span></span>${escapeXML(u.usuario || '-')}</td>
                         <td>${escapeXML(u.email || '-')}</td>
                         <td></td>
                     `;
+
+                    // Foto de perfil (vem do perfil.js). Sem o perfil.js, a bolinha some e a lista fica como antes.
+                    const caixaAvatar = tr.querySelector('.admin-avatar');
+                    const avatar = tr.querySelector('.avatar-perfil');
+                    if (window.PlanifyPerfil && avatar) {
+                        window.PlanifyPerfil.preencherAvatar(avatar, u.foto, u.usuario);
+                    } else if (caixaAvatar) {
+                        caixaAvatar.remove();
+                    }
+
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.textContent = 'Remover dados';
