@@ -273,6 +273,21 @@
             }
         }
         atualizarTela();
+        // falhou em todas as tentativas do início: avisa na tela com o código do erro
+        if (tentativas > 1 && erroCarregarFoto && typeof mostrarToast === 'function') {
+            mostrarToast('Não consegui carregar sua foto de perfil (' + erroCarregarFoto + ').');
+        }
+    }
+
+    // Espera o site terminar de abrir a sessão: o script.js só liga a tela logada depois de
+    // conversar com o Firestore, então a leitura da foto fica para esse momento (mais confiável).
+    async function esperarSessaoPronta(uid) {
+        for (let i = 0; i < 50; i++) {
+            const tela = document.getElementById('tela-logado');
+            const pronto = typeof usuarioUid !== 'undefined' && usuarioUid === uid && tela && tela.classList.contains('ativa');
+            if (pronto) return;
+            await new Promise(ok => setTimeout(ok, 300));
+        }
     }
 
     // Atualiza a inicial se a pessoa trocou o nome nas configurações
@@ -301,6 +316,7 @@
             fotoAtual = lerLocal(user.uid); // mostra na hora a foto guardada neste aparelho
             erroCarregarFoto = '';
             atualizarTela();
+            await esperarSessaoPronta(user.uid);
             await carregarFotoRemota(3);
         });
     }
