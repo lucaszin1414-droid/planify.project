@@ -98,6 +98,9 @@
         .contas-salvas-login { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid #2a4d34; }
         .contas-salvas-login .cfg-ajuda { text-align: center; margin-bottom: 8px; }
         .contas-salvas-login .contas-lista { margin-bottom: 0; }
+        /* Texto do Quem Somos */
+        .texto-equipe { max-width: 760px; margin: 0 0 18px; color: #cfe3d7; font-size: 1.05rem; line-height: 1.8; }
+        .texto-equipe + .texto-equipe { margin-bottom: 40px; }
         /* Foto da equipe (Quem Somos) */
         .equipe-foto { max-width: 900px; margin: 0 auto; }
         .equipe-foto img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
@@ -185,7 +188,8 @@
                 <p class="secao-rotulo reveal">Quem Somos</p>
                 <h2 class="secao-titulo reveal">Conheça a equipe</h2>
 
-                <p class="texto-placeholder reveal">[Espaço reservado: escreva aqui a apresentação da equipe e do projeto.]</p>
+                <p class="texto-equipe reveal">Somos alunos do 2º ano da EREM Professor Barros Guimarães, escola da rede estadual de Pernambuco, e cursamos Tecnólogo em Administração pelo Senac. O PlaniFy é o nosso projeto: uma equipe de sete pessoas, cada uma responsável por uma área, como tecnologia, produtos, operações, finanças, pessoas, marketing e comunicação.</p>
+                <p class="texto-equipe reveal">Nosso objetivo é ajudar quem está começando a organizar a rotina e as finanças a enxergar, na prática, para onde vão o seu tempo e o seu dinheiro, com uma ferramenta simples, visual e direta.</p>
 
                 <figure class="equipe-foto reveal">
                     <img src="integrantes.jpeg" alt="Equipe do PlaniFy reunida" width="1600" height="900" loading="lazy">
@@ -302,6 +306,7 @@
                         <li><a href="#sobre">O Projeto</a></li>
                         <li><a href="#quem-somos">Quem Somos</a></li>
                         <li><a href="#funcionalidades">Funcionalidades</a></li>
+                        <li><a href="privacidade.html">Política de Privacidade</a></li>
                     </ul>
                 </div>
 
@@ -698,6 +703,7 @@
                 <input type="password" id="cad-senha" placeholder="Senha (mínimo 6 caracteres)" minlength="6" required>
                 <button type="submit">Cadastrar</button>
             </form>
+            <p class="cfg-ajuda" style="text-align: center; margin: 12px 0 0;">Ao se cadastrar, você concorda com a <a href="privacidade.html" target="_blank" rel="noopener" style="color: #a3c1ad;">Política de Privacidade</a>.</p>
         </div>
     </div>
 
@@ -773,6 +779,8 @@
                         <button type="submit" class="btn-perigo">Excluir minha conta</button>
                     </form>
                 </div>
+
+                <p class="cfg-ajuda" style="text-align: center; margin-top: 16px;"><a href="privacidade.html" target="_blank" rel="noopener" style="color: #a3c1ad;">Política de Privacidade</a></p>
             </div>
         </div>
     </div>
