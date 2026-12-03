@@ -61,6 +61,25 @@
         .cfg-ajuda { font-size: 12px; color: #a3c1ad; line-height: 1.5; margin-bottom: 10px; }
         .modal-conteudo .btn-perigo { background: #e74c3c; color: #ffffff; }
         #area-toasts { position: fixed; top: 16px; right: 16px; z-index: 50; display: flex; flex-direction: column; gap: 8px; max-width: 320px; }
+        /* Foto de perfil */
+        .avatar-perfil { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #ffffff; color: #1b3323; font-weight: bold; }
+        .avatar-perfil img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .btn-avatar-topo { width: 38px; height: 38px; padding: 0; border: 2px solid #ffffff; border-radius: 50%; background: #ffffff; cursor: pointer; overflow: hidden; transition: transform 0.2s ease; }
+        .btn-avatar-topo:hover { transform: scale(1.08); }
+        #cfg-secao-foto { border-top: none; margin-top: 0; padding-top: 0; }
+        .foto-atual { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+        .avatar-grande { flex: 0 0 76px; width: 76px; height: 76px; font-size: 30px; border: 2px solid #2ecc71; }
+        .foto-botoes { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .modal-conteudo .btn-foto-sec { background: transparent; color: #ffffff; border: 1px solid #ffffff; }
+        .grade-avatares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+        .modal-conteudo .avatar-opcao { aspect-ratio: 1; padding: 0; background: #0c1e15; border: 3px solid transparent; border-radius: 50%; overflow: hidden; cursor: pointer; color: #a3c1ad; font-size: 22px; }
+        .avatar-opcao img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .modal-conteudo .avatar-opcao:hover { border-color: #8fc7a8; }
+        .modal-conteudo .avatar-opcao.ativo { border-color: #2ecc71; }
+        .avatar-opcao.faltando img { display: none; }
+        .avatar-opcao.faltando::after { content: '?'; }
+        .conta-avatar { overflow: hidden; }
+        .conta-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
         /* Trocar de conta (acesso rápido) */
         #modal-contas { z-index: 9; }
         .modal-contas-conteudo { width: 380px; max-width: 92vw; margin: 8% auto; }
@@ -867,6 +886,7 @@
     <script src="atividades.js"></script>
     <script src="landing.js"></script>
     <script src="avaliacoes.js"></script>
+    <script src="perfil.js"></script>
     <script src="contas.js"></script>
 </body>
 </html>
