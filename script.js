@@ -413,7 +413,13 @@ function traduzirErroAuth(erro) {
         case 'auth/user-not-found': return 'E-mail ou senha incorretos.';
         case 'auth/too-many-requests': return 'Muitas tentativas. Aguarde alguns minutos e tente de novo.';
         case 'auth/network-request-failed': return 'Sem conexão com a internet.';
-        case 'auth/operation-not-allowed': return 'Login por e-mail/senha não está ativado no Firebase.';
+        case 'auth/operation-not-allowed': return 'Esse tipo de login não está ativado no Firebase (Authentication > Método de login).';
+        case 'auth/popup-blocked': return 'O navegador bloqueou a janela do Google. Permita pop-ups para este site e tente de novo.';
+        case 'auth/unauthorized-domain': return 'Este endereço do site ainda não foi autorizado no Firebase (Authentication > Configurações > Domínios autorizados).';
+        case 'auth/account-exists-with-different-credential': return 'Já existe uma conta com este e-mail criada de outro jeito. Entre com e-mail e senha.';
+        case 'auth/user-mismatch': return 'Essa não é a mesma conta do Google que está logada no PlaniFy.';
+        case 'auth/popup-closed-by-user':
+        case 'auth/cancelled-popup-request': return 'A janela do Google foi fechada antes de terminar.';
         case 'auth/requires-recent-login': return 'Por segurança, saia e entre novamente antes de fazer isso.';
         case 'auth/missing-password': return 'Digite a senha.';
         default: return (erro && erro.message) || 'Erro desconhecido.';
@@ -478,6 +484,32 @@ if (formLogin) {
     });
 }
 
+// --- ENTRAR COM O GOOGLE (conta real: o Google confirma o e-mail da pessoa) ---
+async function entrarComGoogle() {
+    if (!window.firebaseDB) return alert("Aguardando ligação com a nuvem...");
+    const { auth, signInWithPopup, provedorGoogle } = window.firebaseDB;
+    try {
+        await signInWithPopup(auth, provedorGoogle());
+        modalLogin.style.display = 'none';
+        modalCadastro.style.display = 'none';
+        // O restante acontece no onAuthStateChanged
+    } catch (erro) {
+        if (erro && (erro.code === 'auth/popup-closed-by-user' || erro.code === 'auth/cancelled-popup-request')) return;
+        alert('Erro ao entrar com o Google: ' + traduzirErroAuth(erro));
+    }
+}
+
+['btn-google-login', 'btn-google-cadastro'].forEach(id => {
+    const botao = document.getElementById(id);
+    if (botao) botao.addEventListener('click', entrarComGoogle);
+});
+
+// Contas do Google não têm senha no PlaniFy: algumas telas se adaptam a isso
+function usuarioTemSenha() {
+    const user = window.firebaseDB && window.firebaseDB.auth.currentUser;
+    return !!user && user.providerData.some(p => p.providerId === 'password');
+}
+
 // --- ESQUECI MINHA SENHA ---
 const btnEsqueciSenha = document.getElementById('btn-esqueci-senha');
 if (btnEsqueciSenha) {
@@ -504,6 +536,19 @@ function abrirConfiguracoes() {
     document.getElementById('cfg-email').textContent = usuarioLogadoEmail;
     document.getElementById('cfg-nome').value = usuarioLogadoNome;
     ['cfg-senha-atual', 'cfg-senha-nova', 'cfg-senha-excluir'].forEach(id => { document.getElementById(id).value = ''; });
+
+    // conta do Google: não tem senha para alterar, e a exclusão confirma pelo Google
+    const temSenha = usuarioTemSenha();
+    const formSenha = document.getElementById('form-cfg-senha');
+    const secaoSenha = formSenha ? formSenha.closest('.cfg-secao') : null;
+    if (secaoSenha) secaoSenha.style.display = temSenha ? '' : 'none';
+    const campoExcluir = document.getElementById('cfg-senha-excluir');
+    const alvoExcluir = campoExcluir.closest('.campo-senha') || campoExcluir; // o avaliacoes.js envolve o campo
+    alvoExcluir.style.display = temSenha ? '' : 'none';
+    campoExcluir.required = temSenha;
+    const avisoGoogle = document.getElementById('cfg-excluir-google');
+    if (avisoGoogle) avisoGoogle.style.display = temSenha ? 'none' : '';
+
     ext('aoAbrirConfiguracoes');
     modalConfig.style.display = 'block';
 }
@@ -517,6 +562,14 @@ async function reautenticar(senhaAtual) {
     const user = auth.currentUser;
     if (!user) throw new Error('Sessão expirada. Entre novamente.');
     await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, senhaAtual));
+    return user;
+}
+
+async function reautenticarComGoogle() {
+    const { auth, reauthenticateWithPopup, provedorGoogle } = window.firebaseDB;
+    const user = auth.currentUser;
+    if (!user) throw new Error('Sessão expirada. Entre novamente.');
+    await reauthenticateWithPopup(user, provedorGoogle());
     return user;
 }
 
@@ -565,14 +618,28 @@ const formCfgExcluir = document.getElementById('form-cfg-excluir');
 if (formCfgExcluir) {
     formCfgExcluir.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const temSenha = usuarioTemSenha();
         const senha = document.getElementById('cfg-senha-excluir').value;
-        if (!senha) return alert('Digite a sua senha para confirmar.');
-        if (!confirm('Tem certeza? Sua conta, agenda, financeiro e lembretes serão apagados para sempre. Isso não pode ser desfeito.')) return;
+        if (temSenha && !senha) return alert('Digite a sua senha para confirmar.');
 
         const { auth, db, doc, deleteDoc, deleteUser } = window.firebaseDB;
         const uidExcluido = usuarioUid;
+
+        // Conta do Google: confirma a identidade pelo Google primeiro (a janela abre logo após o clique)
+        let userGoogle = null;
+        if (!temSenha) {
+            try {
+                userGoogle = await reautenticarComGoogle();
+            } catch (erro) {
+                if (erro && (erro.code === 'auth/popup-closed-by-user' || erro.code === 'auth/cancelled-popup-request')) return;
+                return alert('Não foi possível confirmar com o Google: ' + traduzirErroAuth(erro));
+            }
+        }
+
+        if (!confirm('Tem certeza? Sua conta, agenda, financeiro e lembretes serão apagados para sempre. Isso não pode ser desfeito.')) return;
+
         try {
-            const user = await reautenticar(senha);
+            const user = temSenha ? await reautenticar(senha) : userGoogle;
 
             // trava as gravações automáticas para nada ser recriado depois da exclusão
             excluindoConta = true;
