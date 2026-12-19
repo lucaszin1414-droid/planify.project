@@ -293,6 +293,13 @@ function mesDaSemana(inicioSemana) {
 let agendaPorSemana = {};
 let financeiroPorSemana = {};
 let listaLembretes = [];
+let saldoConfig = null; // saldo informado na aba Saldo: { valor, desde } (ou null)
+
+// Usada pela aba Saldo (saldo.js): guarda o saldo informado e sincroniza com a nuvem
+function definirSaldoConfig(config) {
+    saldoConfig = config || null;
+    sincronizarDadosComNuvem();
+}
 
 async function carregarDadosDoUsuarioDaNuvem() {
     if (!window.firebaseDB || !usuarioUid) return;
@@ -306,11 +313,13 @@ async function carregarDadosDoUsuarioDaNuvem() {
             financeiroPorSemana = dados.financeiro || {};
             listaLembretes = dados.lembretes || [];
             notifsPessoais = dados.notificacoes || [];
+            saldoConfig = dados.saldoConfig || null;
         } else {
             agendaPorSemana = {};
             financeiroPorSemana = {};
             listaLembretes = [];
             notifsPessoais = [];
+            saldoConfig = null;
         }
         ext('aoCarregarDados', docSnap.exists() ? docSnap.data() : null);
         renderizarSemana();
@@ -337,6 +346,7 @@ async function sincronizarAgora() {
             financeiro: financeiroPorSemana,
             lembretes: listaLembretes,
             notificacoes: notifsPessoais,
+            saldoConfig: saldoConfig || null,
             ...(ext('payload') || {}),
             ultimaAtualizacao: new Date().toISOString()
         });
@@ -647,6 +657,7 @@ function limparSessaoLocal() {
     agendaPorSemana = {};
     financeiroPorSemana = {};
     listaLembretes = [];
+    saldoConfig = null;
     listaHistoricoNotifs = [];
     if (btnPainelAdmin) btnPainelAdmin.style.display = 'none';
     if (abaBtnAdmin) abaBtnAdmin.style.display = 'none';
